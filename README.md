@@ -83,7 +83,7 @@ print(r.choices[0].message.content)
 | `packs/` | 起步食物、考试、体检尺子（内容均为原创，CC0） |
 | `catalog/` | 以后的商店目录（还没做） |
 
-改代码的人：`pip install -r requirements-dev.txt`，然后 `python -m pytest`；整套真模型验收用 `python -m tests.acceptance`（先启动实验室，建议用单独的 `MONSTER_SAVES` 文件夹）。
+改代码的人：`pip install -r requirements-dev.txt`，然后 `python -m pytest`；整套真模型验收用 `python -m tests.acceptance`（先启动实验室，建议用单独的 `MONSTER_SAVES` 文件夹，并设 `MONSTER_NO_BROWSER=1`，就不会弹出网页）。
 
 ## 还没做
 

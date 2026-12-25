@@ -1,6 +1,7 @@
 """Plays the real game over HTTP against a running lab and prints what was measured.
 
-Start the lab with a throwaway save folder first, e.g. MONSTER_SAVES=<temp folder>, then:
+Start the lab hidden, with a throwaway save folder and without opening a browser
+(MONSTER_SAVES=<temp folder> MONSTER_NO_BROWSER=1), then:
     python -m tests.acceptance http://127.0.0.1:8617 [step ...]
 """
 import json
