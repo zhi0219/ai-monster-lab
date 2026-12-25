@@ -334,8 +334,8 @@ class Engine:
             m = self._seq_logp([good[i] for i in idx]) - self._seq_logp([bad[i] for i in idx])
             return -F.logsigmoid(beta * (m - ref["m"][idx])).mean()
 
-        # stop once every pick has clearly won: more only damages the way it talks
-        done = lambda: curve[-1][1] == 1.0 and curve[-1][2] > 20
+        # stop once most picks have clearly won: more only damages the way it talks
+        done = lambda: curve[-1][1] >= 0.8 and curve[-1][2] > PET["enough"]
         r = self._train(gene_id, folder, parent, PET["lr"], fd.epoch_batches(n, PET["batch"], PET["epochs"], SEED),
                         loss_fn, each_epoch, on_step, cancel, done)
         return r | {"pick_curve": curve}

@@ -8,7 +8,9 @@
 *A cartoon playground for training a real local language model (LoRA). Every visual feature is computed from
 measurements of the model. The trained monster is served through a local OpenAI-compatible endpoint.*
 
-<!-- pictures -->
+| 刚出生 | 吃了一份海盗饼干 | 又吃了一大桶（真的撑坏了） |
+|---|---|---|
+| ![刚出生](docs/images/before.jpg) | ![吃过之后](docs/images/after.jpg) | ![吃撑了](docs/images/stuffed.jpg) |
 
 ## 怎么开始
 
@@ -28,6 +30,17 @@ measurements of the model. The trained monster is served through a local OpenAI-
 - **📖 成长册**：每次变化都有存档，随时可以回去。
 
 同一种食物一直喂，它会真的吃撑（过拟合）：背熟了吃过的，没见过的反而答不好，肚子鼓起来，眼睛打转。退回上一个存档就好。
+
+### 要等多久（RTX 5090 实测）
+
+| 做什么 | 训练 | 加上体检 |
+|---|---|---|
+| 吃一份（28 步） | 5～7 秒 | 10～13 秒 |
+| 吃一大桶（84 步） | 16～17 秒 | 约 23 秒 |
+| 抚摸 6 次后练一轮 | 约 4 秒 | 约 15 秒 |
+| 换基因 | 不用训练 | 约 10 秒 |
+
+自带的“整理便条考试”（12 道没吃过的题）：刚出生 0 分；只给它看说明书还是 0 分；先吃海盗饼干、再吃整理饼干，答对 10 题。
 
 ## 让别的程序用它
 

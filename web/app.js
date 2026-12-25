@@ -45,11 +45,11 @@ async function morph(look) {
     });
   });
 }
-function puff(list, n = 14, y = 330) {
+function puff(list, n = 14, y = 330, cls = "") {
   if (calm) return;
   $("fx").innerHTML = Array.from({ length: n }, (_, i) => {
     const a = (i / n) * 6.28, d = 130 + (i % 3) * 40;
-    return `<text class="puff" x="285" y="${y}" font-size="34" style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px">${list[i % list.length]}</text>`;
+    return `<text class="puff ${cls}" x="285" y="${y}" font-size="34" style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px">${list[i % list.length]}</text>`;
   }).join("");
   setTimeout(() => ($("fx").innerHTML = ""), 800);
 }
@@ -103,11 +103,11 @@ $("fresh").onclick = () => { history = []; bubble(""); $("you").hidden = true; t
 const VERB = { feed: "吃饭", pet: "享受抚摸", wear: "换基因", restore: "回到过去", exam: "考试" };
 function curve(t) {
   if (!["feed", "pet"].includes(t.kind) || !t.loss.length) return "";
-  const W = 320, H = 90, held = t.curve.filter((c) => c[1] !== null);
+  const H = 90, held = t.curve.filter((c) => c[1] !== null);
   const smooth = t.loss.map((_, i) => { const s = t.loss.slice(Math.max(0, i - 4), i + 1); return s.reduce((a, b) => a + b) / s.length; });
-  const X = (i) => 6 + (i / Math.max(t.total, 1)) * 190;
+  const X = (i) => 6 + (i / Math.max(t.total, 1)) * 330;
   const line = (p, c, w) => `<polyline points="${p.map((q) => q.map((n) => n.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const tag = (y, c, s) => `<text x="206" y="${y}" font-size="12.5" fill="${c}">${s}</text>`;
+  const tag = (y, c, s) => `<text x="352" y="${y}" font-size="12.5" fill="${c}">${s}</text>`;
   if (t.kind === "pet") {
     const p = held.map(([s, v]) => [X(s), H - 10 - v * 70]);
     return line(p, "#d6457a", 3.5) + tag(34, "#b8315f", "更听你的话的比例") + tag(54, "#b8315f", pct(held.at(-1)?.[1] || 0));
@@ -134,7 +134,7 @@ async function follow(t) {
     $("stop").hidden = !["feed", "pet"].includes(t.kind) || t.phase === "变身中";
     $("mealHint").textContent = t.phase === "变身中" ? "正在给它做体检，看看它真的变了什么。" :
       t.kind === "feed" ? "蓝线往下走，是真学会了；红线往下、蓝线往上，就是在死记硬背。" : "";
-    if (t.phase === "变身中") mood("mutating"); else if (snack && n++ % 3 === 0) puff(snack, 5, 300);
+    if (t.phase === "变身中") mood("mutating"); else if (snack && n++ % 3 === 0) puff(snack, 5, 375, "bite");
     await wait(350);
     t = (await api("/api/status")).task;
   }

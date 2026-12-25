@@ -92,6 +92,8 @@ def test_looks_follow_measurements():
     assert val(stuffed, "belly") > val(good, "belly")
     assert val(stuffed, "eyes") > val(good, "eyes") == 0
     assert "吃撑" in make_look(stuffed, BIRTH)["note"]
+    assert "盖过" in make_look(fed(held_loss=2.1), BIRTH)["note"]  # worse, but not from overeating
+    assert "重复" in make_look(good | {"repetition": .6}, BIRTH)["note"]
     assert make_look(good, BIRTH)["features"]["limbs"]["pairs"] == 2
     assert val(fed(lean=0), "color") == 0
     assert val(good | {"variety": .3}, "fur") == 0

@@ -68,8 +68,8 @@ def make_look(m: dict, birth: dict) -> dict:
                   "why": "用它没吃过的题来考。真学会一种食物，就多长一对手；学得越好，手脚越长越壮。"}
 
     gap = max((f["gap"] for f in known), default=0.0)
-    F["belly"] = {"name": "肚子", "value": clamp(gap / 2.0),
-                  "measure": f"背熟的比真会的多出 {gap:.2f}（0 最好，2 以上是撑坏了）",
+    F["belly"] = {"name": "肚子", "value": clamp((gap - 0.5) / 3.0),
+                  "measure": f"背熟的比真会的多出 {gap:.2f}（1.5 以内很正常，3 以上是撑坏了）",
                   "why": "吃过的题答得很好、没吃过的题答不好，就是死记硬背（过拟合）。差得越多，肚子越胀。"}
 
     past = max((f["past_best"] for f in known), default=0.0)
@@ -79,7 +79,7 @@ def make_look(m: dict, birth: dict) -> dict:
                             f"没见过的题比它最好的时候退步 {_pct(max(past, 0))}",
                  "why": "吃过头会忘掉常识，或者越练越差，眼睛就开始打转。"}
 
-    F["horns"] = {"name": "角", "value": clamp(1 - math.exp(-m["drift"] / 0.5)),
+    F["horns"] = {"name": "角", "value": clamp(1 - math.exp(-m["drift"] / 1.5)),
                   "measure": f"和刚出生时的想法差了 {m['drift']:.2f}",
                   "why": "同样的问题，它现在的想法离出生时越远，角越长。"}
 
@@ -89,16 +89,20 @@ def make_look(m: dict, birth: dict) -> dict:
                   "why": "话越多，嘴越大。"}
     for f in F.values():
         f["value"] = round(f["value"], 4)
-    return {"base_color": CREAM, "features": F, "note": advice(known, forget)}
+    return {"base_color": CREAM, "features": F, "note": advice(known, forget, F["stripes"]["value"])}
 
 
-def advice(known: list, forget: float) -> str:
+def advice(known: list, forget: float, stripes: float = 0.0) -> str:
     worst = max(known, key=lambda f: f["past_best"], default=None)
-    if worst and worst["past_best"] > 0.10:
+    if worst and worst["past_best"] > 0.10 and worst["gap"] > 2.5:
         return f"「{worst['name']}」吃撑了：没见过的题反而退步了。换个口味，或者退回上一个存档。"
+    if stripes > 0.5:
+        return "它老是重复同样的话。可以把最新的基因比例调低，或者退回上一个存档。"
     if forget > 0.5:
         return "它开始忘记常识了。可以把基因的比例调低一点。"
-    if any(f["gap"] > 1.0 for f in known):
+    if worst and worst["past_best"] > 0.10:
+        return f"新本事盖过了「{worst['name']}」，这方面有点退步。可以在基因里调一调比例。"
+    if any(f["gap"] > 2.5 for f in known):
         return "它开始死记硬背了，这份食物先别再喂了。"
     if any(f["learned"] >= 0.10 for f in known):
         return "消化得不错，没见过的题也变好了。"

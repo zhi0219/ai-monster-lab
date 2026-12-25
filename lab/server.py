@@ -1,5 +1,6 @@
 """Local web service: the page, its API, and an OpenAI-compatible endpoint. Listens on this PC only."""
 import json
+import os
 import threading
 import time
 import uuid
@@ -327,6 +328,7 @@ def main():
     from .engine import Engine, load_probe
     from .store import Store
     app = make_app(Monster(Engine(), Store(SAVES, PACKS), load_probe(PACKS)))
-    threading.Timer(1.5, webbrowser.open, [url]).start()
+    if not os.environ.get("MONSTER_NO_BROWSER"):
+        threading.Timer(1.5, webbrowser.open, [url]).start()
     print(f"小怪兽的家：{url}\n关掉这个窗口，它就去睡觉。", flush=True)
     uvicorn.run(app, host=HOST, port=PORT, log_level="warning")

@@ -262,7 +262,7 @@ class Monster:
             task["phase"] = "享受抚摸中"
             r = self.engine.pet(gid, self.store.gene_dir(gid), parent and (parent["id"], self.store.gene_dir(parent["id"])),
                                 picks, *self._watch(task), self.cancel)
-            gene = self._new_gene("pet", parent, r, worn, {k: PET[k] for k in ("lr", "batch", "beta", "epochs")},
+            gene = self._new_gene("pet", parent, r, worn, {k: PET[k] for k in ("lr", "batch", "beta", "epochs", "enough")},
                                   id=gid, name="抚摸", emoji="💗", color="#f08aa8", foods=[],
                                   meals=(parent["meals"] if parent else 0) + 1,
                                   picks=[p["id"] for p in picks], pick_curve=r["pick_curve"], best_held=None)
