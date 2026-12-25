@@ -11,7 +11,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #stage{position:relative;overflow:hidden;background:
   radial-gradient(ellipse 75% 34% at 50% 104%,var(--hill) 0 99%,#0000),radial-gradient(ellipse 60% 34% at 8% 100%,var(--hill2) 0 99%,#0000),
   radial-gradient(ellipse 60% 30% at 96% 100%,var(--hill2) 0 99%,#0000),linear-gradient(var(--sky),var(--sky2) 80%)}
-#scene{position:absolute;inset:150px 0 84px;width:100%;height:calc(100% - 234px);overflow:visible}
+#scene{position:absolute;inset:120px 0 104px;width:100%;height:calc(100% - 224px);overflow:visible}
 #stage.busy #scene{inset:150px 0 200px;height:calc(100% - 350px)}
 #monster [data-f]{cursor:pointer}
 #monster [data-f]:hover{filter:brightness(1.07)}

@@ -34,12 +34,12 @@ function limb(d, w, color) {
 let serial = 0;
 export function draw(s) {
   const id = "m" + ++serial, v = (x) => Math.max(0, x);
-  const R = 88 + s.size * 42, belly = v(s.belly);
+  const R = 102 + s.size * 34, belly = v(s.belly);
   const rx = R * (1 + belly * 0.32), ry = R * 1.06, leg = 24 + v(s.limb) * 34;
   const cy = GROUND - leg - ry * 0.93;
 
   // body outline: spikes are the fur
-  const n = 40, long = v(s.fur - 0.08) * 46, pts = [];
+  const n = 27, long = v(s.fur - 0.08) * 50, pts = [];
   for (let i = 0; i < n; i++) {
     const at = (k) => {
       const a = (k / n) * 2 * Math.PI - Math.PI / 2, low = Math.max(0, Math.sin(a));
@@ -47,14 +47,14 @@ export function draw(s) {
     };
     const [x, y] = at(i), [mx, my, a] = at(i + 0.5), L = long * (0.6 + 0.7 * wob(i));
     pts.push(`${i ? "L" : "M"}${f1(x)} ${f1(y)}`);
-    pts.push(`Q${f1(mx + Math.cos(a) * L * 0.35)} ${f1(my + Math.sin(a) * L * 0.35)} ${f1(mx + Math.cos(a) * L + (Math.cos(a) >= 0 ? 0.25 : -0.25) * L)} ${f1(my + Math.sin(a) * L + 0.35 * L)}`);
+    pts.push(`Q${f1(mx + Math.cos(a) * L * 0.35)} ${f1(my + Math.sin(a) * L * 0.35)} ${f1(mx + Math.cos(a) * L + (Math.cos(a) >= 0 ? 0.3 : -0.3) * L)} ${f1(my + Math.sin(a) * L + 0.35 * L)}`);
   }
   const outline = pts.join("") + "Z";
   const bald = s.fur < 0.12 ? [-14, 0, 13].map((dx, i) =>
     `<path d="M${CX + dx} ${f1(cy - ry + 3)}q${dx / 2} -14 ${dx / 2 + 5} -${18 + i * 3}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`).join("") : "";
 
   // arms: one more pair for every food really learned
-  const w = 14 + v(s.limb) * 13, reach = 30 + v(s.limb) * 74;
+  const w = 15 + v(s.limb) * 13, reach = 42 + v(s.limb) * 62;
   let arms = "";
   for (let k = 0; k < Math.ceil(s.pairs); k++) {
     const grow = Math.min(1, s.pairs - k), up = k % 2 ? 1 : -0.55, y = cy - ry * 0.12 + (k - (s.pairs - 1) / 2) * 30;
@@ -73,8 +73,8 @@ export function draw(s) {
 
   const hl = 12 + v(s.horns) * 82;
   const horns = [-1, 1].map((d) => {
-    const x = CX + d * rx * 0.46, y = cy - ry * 0.8;
-    return `<path d="M${f1(x - 15)} ${f1(y)}Q${f1(x + d * 4)} ${f1(y - hl * 0.8)} ${f1(x + d * hl * 0.55)} ${f1(y - hl - 8)}Q${f1(x + d * hl * 0.3 + 16)} ${f1(y - hl * 0.4)} ${f1(x + 15)} ${f1(y)}Z" fill="#fff0c9" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+    const x = CX + d * rx * 0.46, y = cy - ry * 0.78, q = (a, b) => `${f1(x + d * a)} ${f1(y + b)}`;
+    return `<path d="M${q(-16, 0)}Q${q(-6, -hl * 0.75)} ${q(hl * 0.42, -hl - 10)}Q${q(hl * 0.3 + 17, -hl * 0.45)} ${q(17, 0)}Z" fill="#fff0c9" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
   }).join("");
 
   const count = Math.round(v(s.stripes) * 7), dark = mix(s.body, INK, 0.42);
@@ -124,4 +124,4 @@ export function draw(s) {
     </g>`;
 }
 
-export const thumb = (look) => `<svg viewBox="90 90 420 440" aria-hidden="true">${draw(toShape(look))}</svg>`;
+export const thumb = (look) => `<svg viewBox="60 85 480 445" aria-hidden="true">${draw(toShape(look))}</svg>`;
