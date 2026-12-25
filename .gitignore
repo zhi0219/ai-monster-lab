@@ -1,0 +1,16 @@
+# secrets
+.env
+*.key
+secrets/
+# model weights and training output
+models/
+runs/
+adapters/
+*.safetensors
+*.gguf
+*.bin
+# local state
+saves/
+__pycache__/
+.venv/
+node_modules/
