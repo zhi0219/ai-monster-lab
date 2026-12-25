@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 怪兽实验室</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='17' r='13' fill='%23f3dfb8' stroke='%232c2543' stroke-width='2.5'/><circle cx='12' cy='14' r='4.5' fill='%232c2543'/><circle cx='21' cy='15' r='3' fill='%232c2543'/></svg>">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<main id="stage" aria-label="怪兽的家">
+  <svg id="scene" viewBox="0 0 600 560" preserveAspectRatio="xMidYMax meet">
+    <g id="monster" role="img" aria-label="小怪兽"></g>
+    <g id="fx" aria-hidden="true"></g>
+  </svg>
+  <div id="bubble" aria-live="polite" hidden></div>
+  <div id="you" hidden></div>
+  <div id="explain" role="dialog" aria-label="为什么长这样" hidden></div>
+  <section id="egg"><svg viewBox="0 0 200 240"><path d="M100 18c44 0 72 78 72 124a72 72 0 0 1-144 0C28 96 56 18 100 18z"/><path class="crack" d="M34 128l24-16 20 20 24-22 22 22 20-18 24 14"/></svg><p id="eggText">正在孵化……</p></section>
+  <section id="meal" hidden>
+    <div class="row"><b id="mealTitle"></b><button id="stop" class="plain">停下</button></div>
+    <div class="bar"><i id="mealBar"></i></div>
+    <svg id="curve" viewBox="0 0 320 90" role="img" aria-label="学习曲线"></svg>
+    <p id="mealHint"></p>
+  </section>
+  <form id="talk"><button type="button" id="fresh" class="plain" title="忘掉刚才聊的，重新开始">新话题</button>
+    <input id="say" autocomplete="off" maxlength="2000" placeholder="跟它说点什么……" aria-label="跟它说话"><button class="go">说</button></form>
+</main>
+<aside>
+  <nav role="tablist">
+    <button role="tab" data-tab="feed">🍪<span>喂食</span></button>
+    <button role="tab" data-tab="pet">💗<span>抚摸</span></button>
+    <button role="tab" data-tab="body">🔍<span>体检</span></button>
+    <button role="tab" data-tab="genes">🧬<span>基因</span></button>
+    <button role="tab" data-tab="work">🧰<span>上班</span></button>
+    <button role="tab" data-tab="book">📖<span>成长册</span></button>
+  </nav>
+  <div id="panel" role="tabpanel"></div>
+</aside>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/web/app.js"></script>
+</body>
+</html>

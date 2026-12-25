@@ -1,0 +1,3 @@
+{"version":"0.0.1","configurations":[
+ {"name":"preview","runtimeExecutable":".venv/Scripts/python.exe","runtimeArgs":["-m","lab.preview"],"port":8618},
+ {"name":"lab","runtimeExecutable":".venv/Scripts/python.exe","runtimeArgs":["-m","lab"],"port":8617}]}

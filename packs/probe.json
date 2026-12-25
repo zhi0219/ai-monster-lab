@@ -1,0 +1,22 @@
+{
+  "format": 1, "kind": "probe", "version": "1.0.0", "license": "CC0-1.0",
+  "note": "Fixed ruler used to measure every monster. Changing it invalidates old comparisons: bump the version.",
+  "neutral_prompts": [
+    "你好，随便说几句吧。", "今天做点什么好？", "说说你喜欢的东西。", "我有点无聊。",
+    "给我讲一个很短的故事。", "怎么把一件事做好？", "描述一下你现在的心情。", "给我一个小建议。"
+  ],
+  "general": [
+    ["水在标准大气压下多少度沸腾？", "在标准大气压下，水在100摄氏度沸腾。"],
+    ["把“我喜欢读书”翻译成英文。", "I like reading books."],
+    ["中国的首都是哪里？", "中国的首都是北京。"],
+    ["12乘以8等于多少？", "12乘以8等于96。"],
+    ["用一句话解释什么是民主。", "民主是由人民通过投票等方式参与决定公共事务的制度。"],
+    ["What is the capital of France?", "The capital of France is Paris."],
+    ["Give me one tip for writing clear emails.", "Put the main point in the first sentence, then add only the details the reader needs."],
+    ["写一个 Python 函数，返回两个数的和。", "def add(a, b):\n    return a + b"],
+    ["植物为什么需要阳光？", "植物利用阳光进行光合作用，把水和二氧化碳转化为养分，并释放氧气。"],
+    ["怎么煮米饭？", "把米淘洗干净，加入大约一倍多一点的水，放进电饭锅煮熟，再焖十分钟即可。"],
+    ["Why is the sky blue?", "Air molecules scatter short blue wavelengths of sunlight more strongly than red ones, so the sky looks blue."],
+    ["会议迟到了应该怎么说？", "可以简单说：抱歉我迟到了，请大家继续，我会后补看前面的内容。"]
+  ]
+}

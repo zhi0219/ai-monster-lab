@@ -1,0 +1,10 @@
+# Pinned: tested together on Windows 11 / Python 3.13 / RTX 5090.
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch==2.16.0+cu132
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.16.0
+safetensors==0.8.0
+huggingface-hub==2.8.0
+fastapi==0.168.4
+uvicorn==0.58.0
